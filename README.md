@@ -1,6 +1,6 @@
 # Your first peripheral: a coin counter
 
-A 30–45 minute practice exercise for new Bristol Silicon Society (BriSS) members. You'll design a tiny piece of real chip hardware in Verilog and prove it works with automated tests, in exactly the same way the teams build the chip's real peripherals.
+A 2–3 hour practice exercise (best done at a workshop) for new Bristol Silicon Society (BriSS) members. You'll design a tiny piece of real chip hardware in Verilog and prove it works with automated tests, in exactly the same way the teams build the chip's real peripherals.
 
 👉 **Follow the tutorial:** [bristol-silicon.github.io/briss-docs/your-first-peripheral.html](https://bristol-silicon.github.io/briss-docs/your-first-peripheral.html)
 
