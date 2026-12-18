@@ -1,43 +1,34 @@
-<p align="center"><img src="https://raw.githubusercontent.com/bristol-silicon/.github/main/assets/social-briss-peripheral-template.svg" alt="BriSS peripheral template" width="100%"></p>
+# Your first peripheral: a coin counter
 
-# <Peripheral name>
+A 30–45 minute practice exercise for new Bristol Silicon Society (BriSS) members. You'll design a tiny piece of real chip hardware in Verilog and prove it works with automated tests, in exactly the same way the teams build the chip's real peripherals.
 
-[![tests](../../actions/workflows/test.yaml/badge.svg)](../../actions/workflows/test.yaml) ![Team](https://img.shields.io/badge/team-YOUR%20TEAM-lightgrey?style=flat-square) ![status](https://img.shields.io/badge/status-writing%20spec-lightgrey?style=flat-square) [![docs](https://img.shields.io/badge/docs-briss--docs-5CC8FF?style=flat-square)](https://bristol-silicon.github.io/briss-docs/)
+👉 **Follow the tutorial:** [bristol-silicon.github.io/briss-docs/your-first-peripheral.html](https://bristol-silicon.github.io/briss-docs/your-first-peripheral.html)
 
-**Team:** <AND / OR / XOR / NAND / NOR / NOT> · **Sub-group:** <name> · **Owners:** <two names>
+## Quick start
 
-**Progress:** 📝 Spec (Fri 29 Jan) → v0.1 (Fri 12 Feb) → v0.2 (Fri 5 Mar) → v1.0 design freeze (Fri 26 Mar)
+1. Click **Use this template → Create a new repository** (top right). Put it under **your own account**, so you can't break anything.
+2. In your new repo: **Code → Codespaces → Create codespace on main**. The first start takes 5–10 minutes.
+3. In the terminal at the bottom, run:
+   ```bash
+   cd test && make
+   ```
+   You'll see **5 FAIL**. That's expected: you haven't built anything yet!
+4. Open `src/peripheral.v` and follow the tutorial until you get **5 PASS**.
 
-<!-- Owners: when you reach a milestone, change the "status" badge above, e.g. status-v0.1-blue, status-v0.2-blue, status-v1.0-brightgreen -->
+## What you're building
 
-Part of the **Bristol Silicon Society (BriSS)** RISC-V games chip: TinyQV plus our own peripherals, taped out on the Tiny Tapeout GF180 shuttle.
+| Address | Name | What it does |
+|---|---|---|
+| 0x00 | COINS | **Read:** how many coins (0–255) |
+| 0x04 | ADD | **Write:** add the number written to the coins |
+| 0x08 | CLEAR | **Write:** set coins back to 0 |
 
-- 📄 **Spec:** [SPEC.md](SPEC.md). Read this first.
-- 🤝 **How to contribute:** [CONTRIBUTING.md](CONTRIBUTING.md)
-- 🗺️ **The whole chip:** [briss-docs](https://github.com/bristol-silicon/briss-docs)
+After reset, coins = 0. The 8 output pins always show the count. Past 255 it wraps round (250 + 10 = 4).
 
-## What's in this repo
+## Files
 
-| Path | What it is |
+| File | What it is |
 |---|---|
-| `src/peripheral.v` | Your peripheral's Verilog. Rename the module from `tqvp_example` to `tqvp_briss_<name>` |
-| `src/tt_wrapper.v` | Connects your peripheral to the test harness. Change line 41 to your module name |
-| `test/test.py` | Automated tests (cocotb). One test per check in `SPEC.md` |
-| `docs/info.md` | Datasheet text for Tiny Tapeout |
-| `SPEC.md` | Our spec: registers, behaviour, checks |
-
-## Running the tests on your laptop
-
-You need Python 3.11+ and Icarus Verilog.
-
-```bash
-pip install -r test/requirements.txt
-cd test
-make
-```
-
-The same tests run automatically on GitHub every time you push. Look for the green tick (or red cross) next to your commit.
-
-## Where this came from
-
-This repo is based on Tiny Tapeout's [TinyQV full peripheral template](https://github.com/TinyTapeout/tinyqv-full-peripheral-template) (Apache-2.0). Thanks to Tiny Tapeout for the template, and for sponsoring two of our tiles.
+| `src/peripheral.v` | **Your design.** The plug (ports) is done; you fill in the rest |
+| `test/test.py` | The 5 tests (t1–t5) that check your design. You don't need to change it |
+| Everything else | Tiny Tapeout plumbing you can ignore for now |
