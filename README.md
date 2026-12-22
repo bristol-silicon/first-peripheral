@@ -30,5 +30,5 @@ After reset, coins = 0. The 8 output pins always show the count. Past 255 it wra
 | File | What it is |
 |---|---|
 | `src/peripheral.v` | **Your design.** The plug (ports) is done; you fill in the rest |
-| `test/test.py` | The 5 tests (t1–t5) that check your design. You don't need to change it |
+| `test/test.py` | The 5 tests (t1–t5) that check your design. You only change it for the optional challenge at the end |
 | Everything else | Tiny Tapeout plumbing you can ignore for now |
