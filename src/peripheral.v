@@ -42,11 +42,10 @@ module tqvp_example (
 // past 255 it wraps round (250 + 10 = 4).
 //
 // TODO step B: a register to remember the coins
-// TODO step C: an always block that resets coins to 0
-// TODO step D: ...and adds data_in when the CPU writes to 0x04
-// TODO step E: ...and clears coins when the CPU writes to 0x08
-// TODO step F: data_out and data_ready, so the CPU can read the coins
-// TODO step G: uo_out, user_interrupt and the unused inputs
+// TODO step C: connect the outputs (data_out, uo_out, data_ready, user_interrupt)
+// TODO step D: an always block that resets coins to 0           -> 2 tests pass
+// TODO step E: ...and adds data_in when the CPU writes to 0x04  -> 4 tests pass
+// TODO step F: ...and clears coins when the CPU writes to 0x08  -> all 5 pass
 // ---------------------------------------------------------------------------
 
 
