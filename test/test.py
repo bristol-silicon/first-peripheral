@@ -1,6 +1,6 @@
 # Tests for "Your first peripheral" (the coin counter). Run them with: make
 # Each test checks one rule from the spec. Your job is to make all 5 PASS.
-# You do not need to change this file.
+# Have a read before you start. You only change this file for the challenge at the end.
 
 # Tests for the coin counter practice peripheral.
 import cocotb
